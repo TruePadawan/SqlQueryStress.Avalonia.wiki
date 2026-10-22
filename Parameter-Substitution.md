@@ -26,7 +26,7 @@ JOIN dbo.Customers AS c ON c.CustomerID = o.CustomerID
 WHERE o.CustomerID = @CustomerID;
 ```
 
-Without parameter substitution, every one of your iterations runs with the same `@CustomerID` — the plan cache stays hot, the same index seek is repeated, and the result tells you little about real workloads.
+Without parameter substitution, every one of your iterations runs with the same `@CustomerID` - the plan cache stays hot, the same index seek is repeated, and the result tells you little about real workloads.
 
 With parameter substitution, you write a second query:
 
@@ -79,7 +79,7 @@ The parameter query can return any number of rows and any number of columns. You
 
 Click **Database** to open the Database Select dialog and configure the **Parameterization Settings** column.
 
-- Tick **Share Connection Settings** to reuse your main workload connection — usually what you want.
+- Tick **Share Connection Settings** to reuse your main workload connection - usually what you want.
 - Untick it to use a separate server, database, or set of credentials. The whole right-hand column becomes editable.
 
 ### 4. Press **Get Columns**
@@ -96,7 +96,7 @@ For every row in the **Parameter Mappings** table, pick the source column in the
 - The **Datatype** column fills in automatically with the SQL type of the column you selected, for example `int` or `nvarchar(50)`.
 - Selecting the blank entry at the top of the list clears the mapping and the datatype.
 
-The dropdown includes an empty entry specifically so you can clear a mapping you no longer want. **A parameter with no mapped column is not substituted** — it stays unbound and the server will reject the command.
+The dropdown includes an empty entry specifically so you can clear a mapping you no longer want. **A parameter with no mapped column is not substituted**: it stays unbound and the server will reject the command.
 
 ### 6. Press **OK**
 
@@ -128,7 +128,7 @@ If the parameter query returns **no rows**, the run is aborted with *"The parame
 
 ### NULL handling
 
-`NULL` values in the source columns are bound as `DBNull.Value`, which SQL Server treats as a genuine `NULL` — not as the string `"NULL"`.
+`NULL` values in the source columns are bound as `DBNull.Value`, which SQL Server treats as a genuine `NULL` - not as the string `"NULL"`.
 
 ---
 
@@ -148,7 +148,7 @@ The datatype detected by **Get Columns** is mapped onto a `SqlParameter.SqlDbTyp
 | `uniqueidentifier` | `UniqueIdentifier` |
 | `xml` | `Xml` |
 
-A type that is not in this list is still bound — it simply falls back to letting the provider infer the type from the value.
+A type that is not in this list is still bound - it simply falls back to letting the provider infer the type from the value.
 
 ---
 
@@ -179,6 +179,6 @@ A type that is not in this list is still bound — it simply falls back to letti
 
 ## Next steps
 
-- [Writing Queries](Writing-Queries) — how parameters are detected in your query.
-- [Running a Benchmark](Running-A-Benchmark) — running with substitution enabled.
-- [Troubleshooting](Troubleshooting) — general problems.
+- [Writing Queries](Writing-Queries) - how parameters are detected in your query.
+- [Running a Benchmark](Running-A-Benchmark) - running with substitution enabled.
+- [Troubleshooting](Troubleshooting) - general problems.

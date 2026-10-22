@@ -39,7 +39,7 @@ TestId,TestStartTime,ElapsedTime,Iterations,Threads,Delay,CompletedIterations,Av
 | `Iterations` | The **Number of Iterations** you configured (per thread) |
 | `Threads` | The **Number of Threads** you configured |
 | `Delay` | The **Delay between queries** in milliseconds |
-| `CompletedIterations` | Executions that actually finished — lower than `Iterations × Threads` if you cancelled |
+| `CompletedIterations` | Executions that actually finished - lower than `Iterations × Threads` if you cancelled |
 | `AvgCPUSeconds` | Average server CPU time per iteration |
 | `AvgActualSeconds` | Average server-side elapsed time per iteration |
 | `AvgClientSeconds` | Average client-side time per iteration |
@@ -47,11 +47,11 @@ TestId,TestStartTime,ElapsedTime,Iterations,Threads,Delay,CompletedIterations,Av
 
 ### Missing values
 
-Any metric that could not be collected is written as `---` — for example `AvgCPUSeconds` when *Collect Time Statistics* was off, or `AvgLogicalReads` when *Collect I/O Statistics* was off. This is deliberate: it distinguishes "not measured" from "measured as zero".
+Any metric that could not be collected is written as `---` - for example `AvgCPUSeconds` when *Collect Time Statistics* was off, or `AvgLogicalReads` when *Collect I/O Statistics* was off. This is deliberate: it distinguishes "not measured" from "measured as zero".
 
 ### Appending
 
-CSV exports **append** to the target file. Export every run to the same file and you get one long table — ideal for charting throughput and latency over time.
+CSV exports **append** to the target file. Export every run to the same file and you get one long table - ideal for charting throughput and latency over time.
 
 The header is only written when the file is new. Delete the file (or choose a new one) if you want a fresh table.
 
@@ -93,7 +93,7 @@ Values are formatted to four decimal places; unavailable metrics appear as `---`
 
 This is the quickest way to paste a result into a pull request, a chat message, or a bug report.
 
-> If the clipboard is not available in your environment, the app reports *"The clipboard is not available."* — use **To Text** instead.
+> If the clipboard is not available in your environment, the app reports *"The clipboard is not available."* - use **To Text** instead.
 
 ---
 
@@ -116,7 +116,7 @@ The JSON is human-readable and can be committed alongside your code, shared with
 
 | Symptom | Cause | Fix |
 | :-- | :-- | :-- |
-| *"Run a load test before exporting a benchmark."* | No run has completed yet | Press **Go** and let the benchmark finish (or cancel it — partial results are still exportable) |
+| *"Run a load test before exporting a benchmark."* | No run has completed yet | Press **Go** and let the benchmark finish (or cancel it - partial results are still exportable) |
 | *"Error While Saving Benchmark: make sure you have write privileges to '…'"* | The target path is not writable | Pick a different folder, e.g. your Documents directory |
 | The CSV has one row and no header | The file already existed when you exported | Delete the file and export again |
 | Metrics show `---` | The corresponding option was off | Enable *Collect Time Statistics* / *Collect I/O Statistics* in [Options](Options) and re-run |
@@ -127,6 +127,6 @@ The JSON is human-readable and can be committed alongside your code, shared with
 
 ## Next steps
 
-- [Results and Telemetry](Results-And-Telemetry) — what the numbers mean.
-- [Tips and Tricks](Tips-And-Tricks) — recipes for comparing runs over time.
-- [Troubleshooting](Troubleshooting) — general problems.
+- [Results and Telemetry](Results-And-Telemetry) - what the numbers mean.
+- [Tips and Tricks](Tips-And-Tricks) - recipes for comparing runs over time.
+- [Troubleshooting](Troubleshooting) - general problems.

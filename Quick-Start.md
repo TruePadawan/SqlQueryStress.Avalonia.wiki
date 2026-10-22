@@ -23,13 +23,13 @@ Fill in the **Main Load Settings** section:
 | :-- | :-- |
 | **Server** | `localhost`, `localhost,1433`, `(local)`, or a full host name |
 | **Authentication** | `SQL Server Authentication` (or `Integrated Authentication` on Windows) |
-| **Login** | Your SQL login — for a local Docker instance this is `sa` |
+| **Login** | Your SQL login - for a local Docker instance this is `sa` |
 | **Password** | Your SQL password |
 | **Default Database** | Pick from the dropdown once the connection works |
 
 Press **Test Connection**. If it succeeds, press **OK**. You can skip the test if you're confident, but it's the fastest way to catch a typo.
 
-> Don't have a SQL Server handy? See [Running SQL Server with Docker](Database-Setup#running-sql-server-with-docker) — it takes about 30 seconds to spin one up.
+> Don't have a SQL Server handy? See [Running SQL Server with Docker](Database-Setup#running-sql-server-with-docker) - it takes about 30 seconds to spin one up.
 
 Full details, including encryption and Azure AD options, are in [Database Setup](Database-Setup).
 
@@ -56,7 +56,7 @@ FROM dbo.Customers AS c
 WHERE c.ModifiedDate >= DATEADD(day, -30, SYSUTCDATETIME());
 ```
 
-Keep it read-only (`SELECT`). `INSERT`/`UPDATE`/`DELETE` will be executed once per iteration per thread — see [Writing Queries](Writing-Queries) before testing anything that writes.
+Keep it read-only (`SELECT`). `INSERT`/`UPDATE`/`DELETE` will be executed once per iteration per thread - see [Writing Queries](Writing-Queries) before testing anything that writes.
 
 ---
 
@@ -84,7 +84,7 @@ While it runs:
 - The **telemetry panel** updates live (elapsed time, iterations completed, averages, active threads).
 - **Cancel** stops the run. Partial results are still saved and can be exported.
 
-For a cleaner first measurement, press **Clean Buffers** and then **Free Cache** before pressing **Go** — see [Running a Benchmark](Running-A-Benchmark#preparing-the-server).
+For a cleaner first measurement, press **Clean Buffers** and then **Free Cache** before pressing **Go**. See [Running a Benchmark](Running-A-Benchmark#preparing-the-server) for details.
 
 ---
 
@@ -100,7 +100,7 @@ When the run finishes, the telemetry panel shows the final numbers:
 | **CPU Seconds/Iteration (Avg)** | Average server CPU time (needs *Collect Time Statistics*) |
 | **Actual Seconds/Iteration (Avg)** | Average server-side elapsed time (needs *Collect Time Statistics*) |
 | **Logical Reads/Iteration (Avg)** | Average pages read per iteration (needs *Collect I/O Statistics*) |
-| **Total Exceptions** | Failed executions — click the `...` button for details |
+| **Total Exceptions** | Failed executions - click the `...` button for details |
 | **Active Threads** | Workers still running |
 
 Throughput is `Iterations Completed ÷ Elapsed Time`.
@@ -111,9 +111,9 @@ Throughput is `Iterations Completed ÷ Elapsed Time`.
 
 Use **File → Save Benchmark**:
 
-- **To CSV** — one header row plus one row per run; ideal for a spreadsheet over many runs.
-- **To Text** — a human-readable summary block.
-- **To Clipboard** — the same text block, for pasting into a ticket or chat.
+- **To CSV**: one header row plus one row per run; ideal for a spreadsheet over many runs.
+- **To Text**: a human-readable summary block.
+- **To Clipboard**: the same text block, for pasting into a ticket or chat.
 
 See [Exporting Results](Exporting-Results) for the exact field layout.
 
@@ -121,7 +121,7 @@ See [Exporting Results](Exporting-Results) for the exact field layout.
 
 ## Next steps
 
-- [Running a Benchmark](Running-A-Benchmark) — how to pick thread and iteration counts that actually mean something.
-- [Options](Options) — enable statistics collection, tune timeouts, control pooling.
-- [Parameter Substitution](Parameter-Substitution) — test your query against a realistic, varied data set instead of a constant.
-- [Tips and Tricks](Tips-And-Tricks) — practical recipes for repeatable measurements.
+- [Running a Benchmark](Running-A-Benchmark) - how to pick thread and iteration counts that actually mean something.
+- [Options](Options) - enable statistics collection, tune timeouts, control pooling.
+- [Parameter Substitution](Parameter-Substitution) - test your query against a realistic, varied data set instead of a constant.
+- [Tips and Tricks](Tips-And-Tricks) - practical recipes for repeatable measurements.

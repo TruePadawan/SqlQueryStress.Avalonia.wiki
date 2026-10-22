@@ -2,7 +2,7 @@
 
 **A cross-platform SQL Server benchmarking tool for stress-testing T-SQL queries.**
 
-SqlQueryStress runs a single T-SQL query across many concurrent threads for a set number of iterations, while streaming live telemetry — elapsed time, iterations completed, CPU time, logical reads, and exceptions — back to you as the run progresses.
+SqlQueryStress runs a single T-SQL query across many concurrent threads for a set number of iterations, while streaming live telemetry (elapsed time, iterations completed, CPU time, logical reads, and exceptions) back to you as the run progresses.
 
 It is an [Avalonia 12](https://avaloniaui.net) port of the original Windows-only SqlQueryStress by Adam Machanic, built on .NET 10, and it runs natively on **Windows, Linux, and macOS**.
 
@@ -30,15 +30,15 @@ It is an [Avalonia 12](https://avaloniaui.net) port of the original Windows-only
 
 ## What it does
 
-- **Multi-threaded query execution** — run the same query across multiple threads with a configurable number of iterations per thread.
-- **Real-time telemetry** — monitor elapsed time, iterations completed, average client/CPU/actual seconds per iteration, logical reads, active threads, and exception counts while the benchmark runs.
-- **Parameter substitution** — bind query parameters to values fetched from a separate parameter query, enabling realistic data-driven load testing.
-- **SQL Server statistics collection** — optionally capture `SET STATISTICS IO` and `SET STATISTICS TIME` output to measure logical reads, CPU time, and elapsed time per iteration.
-- **Buffer and cache management** — run `CHECKPOINT`, `DBCC DROPCLEANBUFFERS`, and `DBCC FREEPROCCACHE` before a run for reproducible results.
-- **Benchmark export** — save results to plain text or CSV, or copy them straight to the clipboard.
-- **Settings persistence** — save and load your full configuration (connection info, query, iterations, threads, parameter mappings, options) as a JSON file.
-- **Cancellation support** — cancel a running benchmark at any time and still keep the partial results.
-- **Cross-platform** — one codebase, native builds for Windows, Linux, and macOS, with automatic light/dark theme syncing.
+- **Multi-threaded query execution**: run the same query across multiple threads with a configurable number of iterations per thread.
+- **Real-time telemetry**: monitor elapsed time, iterations completed, average client/CPU/actual seconds per iteration, logical reads, active threads, and exception counts while the benchmark runs.
+- **Parameter substitution**: bind query parameters to values fetched from a separate parameter query, enabling realistic data-driven load testing.
+- **SQL Server statistics collection**: optionally capture `SET STATISTICS IO` and `SET STATISTICS TIME` output to measure logical reads, CPU time, and elapsed time per iteration.
+- **Buffer and cache management**: run `CHECKPOINT`, `DBCC DROPCLEANBUFFERS`, and `DBCC FREEPROCCACHE` before a run for reproducible results.
+- **Benchmark export**: save results to plain text or CSV, or copy them straight to the clipboard.
+- **Settings persistence**: save and load your full configuration (connection info, query, iterations, threads, parameter mappings, options) as a JSON file.
+- **Cancellation support**: cancel a running benchmark at any time and still keep the partial results.
+- **Cross-platform**: one codebase, native builds for Windows, Linux, and macOS, with automatic light/dark theme syncing.
 
 ---
 
@@ -62,10 +62,10 @@ The same application, three operating systems:
 
 | Platform | |
 | :-- | :-- |
-| **Linux — light mode** | ![SqlQueryStress on Linux](images/sqlquerystress_mainwindow_linux.png) |
-| **Linux — active benchmark** | ![SqlQueryStress running a benchmark on Linux](images/sqlquerystress_active_benchmark_linux.png) |
-| **macOS — dark mode** | ![SqlQueryStress on macOS](images/sqlquerystress_mainwindow_mac_darkmode.png) |
-| **Windows — dark mode** | ![SqlQueryStress on Windows](images/sqlquerystress_mainwindow_windows_darkmode.png) |
+| **Linux, light mode** | ![SqlQueryStress on Linux](images/sqlquerystress_mainwindow_linux.png) |
+| **Linux, active benchmark** | ![SqlQueryStress running a benchmark on Linux](images/sqlquerystress_active_benchmark_linux.png) |
+| **macOS, dark mode** | ![SqlQueryStress on macOS](images/sqlquerystress_mainwindow_mac_darkmode.png) |
+| **Windows, dark mode** | ![SqlQueryStress on Windows](images/sqlquerystress_mainwindow_windows_darkmode.png) |
 
 ---
 
@@ -76,7 +76,7 @@ The same application, three operating systems:
 - A SQL Server instance (on-premises, or Azure SQL Database) and credentials that can connect and run your query.
 - Elevated permissions (typically) if you intend to use the *Clean Buffers* and *Free Cache* actions, since they run `CHECKPOINT`, `DBCC DROPCLEANBUFFERS`, and `DBCC FREEPROCCACHE`.
 
-You do **not** need the .NET runtime to use the app — the published releases are self-contained.
+You do **not** need the .NET runtime to use the app - the published releases are self-contained.
 
 ---
 
@@ -91,4 +91,4 @@ You do **not** need the .NET runtime to use the app — the published releases a
 
 ## License
 
-MIT — the same license as the original SqlQueryStress project.
+MIT - the same license as the original SqlQueryStress project.

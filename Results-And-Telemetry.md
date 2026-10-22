@@ -20,14 +20,14 @@ See [Running a Benchmark](Running-A-Benchmark) for what each of these does.
 
 | Metric | Source | Requires |
 | :-- | :-- | :-- |
-| **Elapsed Time** | Stopwatch around the whole run | — |
-| **Iterations Completed** | Counter of published worker outputs | — |
-| **Client Seconds/Iteration (Avg)** | Stopwatch around each execution, on your machine | — |
-| **Total Exceptions** | Count of failed executions | — |
+| **Elapsed Time** | Stopwatch around the whole run | n/a |
+| **Iterations Completed** | Counter of published worker outputs | n/a |
+| **Client Seconds/Iteration (Avg)** | Stopwatch around each execution, on your machine | n/a |
+| **Total Exceptions** | Count of failed executions | n/a |
 | **CPU Seconds/Iteration (Avg)** | Parsed from `SET STATISTICS TIME` | *Collect Time Statistics* |
 | **Logical Reads/Iteration (Avg)** | Parsed from `SET STATISTICS IO` | *Collect I/O Statistics* |
 | **Actual Seconds/Iteration (Avg)** | Parsed from `SET STATISTICS TIME` | *Collect Time Statistics* |
-| **Active Threads** | Workers still running | — |
+| **Active Threads** | Workers still running | n/a |
 
 ---
 
@@ -43,7 +43,7 @@ This is your denominator for throughput:
 Throughput (executions/second) = Iterations Completed ÷ Elapsed Time
 ```
 
-It includes connection setup, parameter rotation, and the statistics round trips — it is the honest wall-clock cost of the run, not just of the queries.
+It includes connection setup, parameter rotation, and the statistics round trips - it is the honest wall-clock cost of the run, not just of the queries.
 
 ### Iterations Completed
 
@@ -58,7 +58,7 @@ Average wall-clock time **measured on the machine running SqlQueryStress**, arou
 Deliberately **excludes** connection opening and parameter rotation, so it isolates the cost of the command round trip: network, server execution, and result transfer.
 
 - Includes time spent waiting for a lock or for I/O on the server.
-- Includes network transfer, but only if **Force Client Retrieval of Data** is on — otherwise no rows cross the wire.
+- Includes network transfer, but only if **Force Client Retrieval of Data** is on - otherwise no rows cross the wire.
 - This is the number closest to what your application would experience.
 
 ### CPU Seconds/Iteration (Avg)
@@ -76,7 +76,7 @@ Average **server-side elapsed time** per iteration, also from `SET STATISTICS TI
 
 This is wall-clock time measured *inside* SQL Server, so it excludes network time. The difference between **Client Seconds** and **Actual Seconds** is essentially your network latency and client overhead.
 
-- **Actual > CPU** means the server spent time waiting — on I/O, on locks, or on the scheduler.
+- **Actual > CPU** means the server spent time waiting - on I/O, on locks, or on the scheduler.
 - **Actual ≈ CPU** means the query was genuinely CPU-bound.
 - **Client ≫ Actual** means the network or the client is the bottleneck, not the server.
 
@@ -96,13 +96,13 @@ This is the most actionable metric for query tuning:
 
 The number of iterations that ended in an error. Next to it is a **`...`** button that opens the **Exceptions** window, listing each distinct error message with the number of times it occurred.
 
-Click **Total Exceptions**'s `...` button whenever this is above zero — a benchmark where 5% of the executions failed is not a benchmark result, it is a partial failure.
+Click **Total Exceptions**'s `...` button whenever this is above zero - a benchmark where 5% of the executions failed is not a benchmark result, it is a partial failure.
 
 ### Active Threads
 
 How many worker threads are still running. It starts at your thread count and drops as workers finish, reaching `0` when the run ends.
 
-If it does not drop, a worker is stuck on a long-running query — check **Command Timeout** in [Options](Options).
+If it does not drop, a worker is stuck on a long-running query - check **Command Timeout** in [Options](Options).
 
 ### Progress bar
 
@@ -160,6 +160,6 @@ A short checklist after every run:
 
 ## Next steps
 
-- [Exporting Results](Exporting-Results) — save the numbers and compare runs.
-- [Options](Options) — turn on the statistics collection you need.
-- [Tips and Tricks](Tips-And-Tricks) — interpreting common scenarios.
+- [Exporting Results](Exporting-Results) - save the numbers and compare runs.
+- [Options](Options) - turn on the statistics collection you need.
+- [Tips and Tricks](Tips-And-Tricks) - interpreting common scenarios.

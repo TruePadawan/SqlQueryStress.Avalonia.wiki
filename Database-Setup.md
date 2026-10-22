@@ -28,7 +28,7 @@ Use **Test Connection** on either side to validate a set of credentials without 
 
 ## Main Load Settings
 
-These are the credentials used for the query under test — the workload itself.
+These are the credentials used for the query under test - the workload itself.
 
 ### Server
 
@@ -37,19 +37,19 @@ Type the instance you want to hit. All of these work:
 | Value | Resolves to |
 | :-- | :-- |
 | `localhost` | The local machine, default instance, default port |
-| `localhost,1433` | The local machine, explicit port — use this for Docker |
+| `localhost,1433` | The local machine, explicit port - use this for Docker |
 | `(local)` | The local machine, default instance |
 | `SERVER01` | A named instance on the local machine or via DNS |
 | `myserver.database.windows.net` | An Azure SQL Database logical server |
 | `tcp:myserver.database.windows.net,1433` | Forced TCP, avoiding the UDP probe for a faster failover |
 
-For a **Docker** container, map the port on the host and connect to `localhost,1433` — see [Running SQL Server with Docker](#running-sql-server-with-docker).
+For a **Docker** container, map the port on the host and connect to `localhost,1433` - see [Running SQL Server with Docker](#running-sql-server-with-docker).
 
 ### Authentication
 
 | Option | Notes |
 | :-- | :-- |
-| **Integrated Authentication** | Uses your current Windows account. Windows only — the option is hidden on Linux and macOS. Fastest and safest on a domain-joined workstation. |
+| **Integrated Authentication** | Uses your current Windows account. Windows only - the option is hidden on Linux and macOS. Fastest and safest on a domain-joined workstation. |
 | **SQL Server Authentication** | Username and password. Works everywhere. This is what a Docker `sa` login uses. |
 | **Azure Active Directory - Universal with MFA** | Interactive Entra ID sign-in. Requires the `Login` field to hold your Entra ID username; a password prompt appears when the connection is made. |
 
@@ -84,10 +84,10 @@ Choose one of:
 
 | Option | Connection string effect |
 | :-- | :-- |
-| **Optional** | `Encrypt=Optional` — encrypt if the server supports it, otherwise fall back to plaintext |
-| **False** | `Encrypt=False` — never encrypt |
-| **True** | `Encrypt=Mandatory` — always encrypt, fail if the server cannot |
-| **Strict** | `Encrypt=Strict` — TLS 1.2+ only |
+| **Optional** | `Encrypt=Optional` - encrypt if the server supports it, otherwise fall back to plaintext |
+| **False** | `Encrypt=False` - never encrypt |
+| **True** | `Encrypt=Mandatory` - always encrypt, fail if the server cannot |
+| **Strict** | `Encrypt=Strict` - TLS 1.2+ only |
 
 ### Trust Server Certificate
 
@@ -115,7 +115,7 @@ These are the credentials used to fetch the *parameter* rows for [Parameter Subs
 
 Tick this box and the parameter server uses the **Main Load Settings** verbatim. The entire right-hand column becomes read-only and its **Test Connection** button is disabled.
 
-Leave it unticked to configure an independent connection — useful when the parameter data lives on a different server, in a different database, or under different credentials.
+Leave it unticked to configure an independent connection - useful when the parameter data lives on a different server, in a different database, or under different credentials.
 
 ---
 
@@ -149,7 +149,7 @@ Then connect with Server: `localhost,1433`, Authentication: **SQL Server Authent
 Notes:
 
 - The image is roughly 1.5 GB, so the first pull takes a while.
-- SQL Server needs about **2 GB of RAM**. If the container exits immediately, Docker probably ran out of memory — check `docker logs <container>`.
+- SQL Server needs about **2 GB of RAM**. If the container exits immediately, Docker probably ran out of memory - check `docker logs <container>`.
 - The container's data lives in an anonymous volume. Add `-v sqldata:/var/opt/mssql` to keep it across restarts.
 - Start it again later with `docker start <container>`.
 
@@ -159,7 +159,7 @@ Notes:
 
 1. Set **Server** to the logical server name, for example `myserver.database.windows.net`.
 2. Choose **Azure Active Directory - Universal with MFA** and put your Entra ID username in **Login**.
-3. Leave the password blank — the sign-in prompt appears when the connection opens.
+3. Leave the password blank - the sign-in prompt appears when the connection opens.
 4. Pick the database from **Default Database**.
 5. Tick **Trust Server Certificate** if your organisation uses a proxy that terminates TLS with a certificate the machine does not trust.
 
@@ -175,7 +175,7 @@ If you prefer a service principal instead of an interactive sign-in, use **SQL S
 | `Cannot open database` | The database does not exist on that server, or you cannot see it | Clear **Default Database** and pick it again from the list |
 | `A network-related or instance-specific error` | Wrong server name or port, or the instance is not listening | Try `localhost,1433`; confirm the container/instance is running |
 | `certificate chain was issued by an authority that is not trusted` | Self-signed certificate | Tick **Trust Server Certificate**, or set **Encrypt** to `Optional` |
-| `Login failed for user 'sa'` on Docker | The `MSSQL_SA_PASSWORD` used at first start does not match, or the container was created with an older password | Recreate the container with the password you intend to use — the SA password is fixed at container creation |
+| `Login failed for user 'sa'` on Docker | The `MSSQL_SA_PASSWORD` used at first start does not match, or the container was created with an older password | Recreate the container with the password you intend to use - the SA password is fixed at container creation |
 | The database dropdown is empty | Insufficient permissions, or the connection itself failed | Fix the connection first, then reopen the dropdown |
 | Timeouts on a slow link | Default connection timeout is 15 seconds | Raise **Connection Timeout** in [Options](Options) |
 | Azure AD prompt does not appear | Non-interactive session | Use a service principal, or run the app from a normal desktop session |
@@ -184,6 +184,6 @@ If you prefer a service principal instead of an interactive sign-in, use **SQL S
 
 ## Next steps
 
-- [Quick Start](Quick-Start) — run your first benchmark.
-- [Parameter Substitution](Parameter-Substitution) — use the second connection to feed real data into your query.
-- [Options](Options) — tune pooling, timeouts, and statistics collection.
+- [Quick Start](Quick-Start) - run your first benchmark.
+- [Parameter Substitution](Parameter-Substitution) - use the second connection to feed real data into your query.
+- [Options](Options) - tune pooling, timeouts, and statistics collection.

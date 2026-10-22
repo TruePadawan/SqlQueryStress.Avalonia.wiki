@@ -34,7 +34,7 @@ When you press **Go**, SqlQueryStress:
 6. Executes the command `iterations` times per thread.
 7. Measures the wall-clock duration of each execution and publishes it to the telemetry panel.
 
-Your query text is **not** modified in any way — it is sent as-is. That means a multi-statement batch works:
+Your query text is **not** modified in any way - it is sent as-is. That means a multi-statement batch works:
 
 ```sql
 SELECT TOP (1) * FROM dbo.Customers;
@@ -53,15 +53,15 @@ A benchmark that writes is a benchmark that changes your data. `INSERT`, `UPDATE
 
 Two runs of the same query should ideally do the same amount of work. Watch out for:
 
-- `SELECT GETDATE()` — the value changes every iteration, which is fine, but do not compare raw elapsed times across runs.
-- `TOP (N) ORDER BY <non-unique column>` — SQL Server may return a different plan or a different row set each time.
-- `NEWID()` — forces a random sort.
+- `SELECT GETDATE()` - the value changes every iteration, which is fine, but do not compare raw elapsed times across runs.
+- `TOP (N) ORDER BY <non-unique column>` - SQL Server may return a different plan or a different row set each time.
+- `NEWID()` - forces a random sort.
 
 ### Keep result sets small
 
 The default execution path uses `ExecuteNonQuery`, which does **not** transfer rows to the client. That means a `SELECT * FROM HugeTable` costs the server the read but costs your machine almost nothing, and the client-side timing will look unrealistically good.
 
-If you want to measure the *full* round trip — server work **plus** network transfer **plus** client processing — tick **Force Client Retrieval of Data** in [Options](Options). The app then uses a reader and pulls every row and every column across the wire.
+If you want to measure the *full* round trip, meaning server work **plus** network transfer **plus** client processing, tick **Force Client Retrieval of Data** in [Options](Options). The app then uses a reader and pulls every row and every column across the wire.
 
 > This is the single biggest difference between what SqlQueryStress measures and what your application will experience.
 
@@ -75,7 +75,7 @@ The goal of a benchmark is to answer a question about production behaviour. A go
 
 ### Measure the plan, not just the query
 
-Use `SET STATISTICS IO ON` and `SET STATISTICS TIME ON` manually in the editor to see the raw numbers once, then let SqlQueryStress collect them automatically for the run. See [Options](Options#collect-i-o-statistics).
+Use `SET STATISTICS IO ON` and `SET STATISTICS TIME ON` manually in the editor to see the raw numbers once, then let SqlQueryStress collect them automatically for the run. See [Options](Options#collect-io-statistics).
 
 ---
 
@@ -127,12 +127,12 @@ Full details: [Parameter Substitution](Parameter-Substitution).
 - **Use `OPTION (RECOMPILE)` sparingly.** It removes plan-cache pollution but adds compile cost to every iteration, inflating the measured CPU time.
 - **Avoid `WAITFOR`.** A `WAITFOR DELAY` just burns iterations; it does not load the server.
 - **Remember `Number of Iterations` is per thread.** `100` iterations × `10` threads = 1000 executions, not 100.
-- **Do not include a trailing `GO`.** `GO` is an SSMS batch separator, not T-SQL — the server will reject it. Separate statements with a semicolon instead.
+- **Do not include a trailing `GO`.** `GO` is an SSMS batch separator, not T-SQL - the server will reject it. Separate statements with a semicolon instead.
 
 ---
 
 ## Next steps
 
-- [Parameter Substitution](Parameter-Substitution) — bind real data to your parameters.
-- [Options](Options) — turn on I/O and time statistics for the run.
-- [Running a Benchmark](Running-A-Benchmark) — choose sensible thread and iteration counts.
+- [Parameter Substitution](Parameter-Substitution) - bind real data to your parameters.
+- [Options](Options) - turn on I/O and time statistics for the run.
+- [Running a Benchmark](Running-A-Benchmark) - choose sensible thread and iteration counts.

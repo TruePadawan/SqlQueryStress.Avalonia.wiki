@@ -30,7 +30,7 @@ Never compare a cold run against a warm one.
 
 ### Isolate the machine
 
-Run SqlQueryStress on a different machine than the server if you can, so the client is not competing with the server for CPU, disk, or network. If you must co-locate them, watch the load generator's CPU usage — a saturated client produces client-side timings that describe your client, not your database.
+Run SqlQueryStress on a different machine than the server if you can, so the client is not competing with the server for CPU, disk, or network. If you must co-locate them, watch the load generator's CPU usage - a saturated client produces client-side timings that describe your client, not your database.
 
 ### Watch the console
 
@@ -67,7 +67,7 @@ To get a tighter average without adding load, increase **Number of Iterations** 
 
 ### Keep the run long enough to matter
 
-A run that finishes in under two seconds is dominated by connection setup and statistics round trips. Aim for runs that take at least 10–30 seconds. The best way to do that is to increase iterations, not to slow the query down artificially with `WAITFOR`.
+A run that finishes in under two seconds is dominated by connection setup and statistics round trips. Aim for runs that take at least 10-30 seconds. The best way to do that is to increase iterations, not to slow the query down artificially with `WAITFOR`.
 
 ### Use delay to pace, threads to pressure
 
@@ -78,7 +78,7 @@ A delay of `1000 / target_rps` seconds per thread with `T` threads gives roughly
 
 ### Set a command timeout as a safety net
 
-Set **Command Timeout** to something generous but finite (say 300 seconds). A benchmark that hangs is worse than one that fails loudly — and a timeout shows up in the exceptions list where you will notice it.
+Set **Command Timeout** to something generous but finite (say 300 seconds). A benchmark that hangs is worse than one that fails loudly - and a timeout shows up in the exceptions list where you will notice it.
 
 ---
 
@@ -86,14 +86,14 @@ Set **Command Timeout** to something generous but finite (say 300 seconds). A be
 
 ### The two ratios that matter
 
-**CPU vs Actual** — is the server working or waiting?
+**CPU vs Actual**: is the server working or waiting?
 
 ```text
 CPU ≈ Actual   →  CPU-bound. Optimise the query.
 Actual ≫ CPU   →  Waiting on I/O, locks, or the scheduler. Look at storage and concurrency.
 ```
 
-**Client vs Actual** — is the network or client the problem?
+**Client vs Actual**: is the network or client the problem?
 
 ```text
 Client ≈ Actual   →  The server is the bottleneck.
@@ -123,7 +123,7 @@ Export every run to the same CSV file and chart the columns over time. A regress
 3. Re-enable the index, **Clean Buffers** + **Free Cache** again, re-run, export to the same CSV.
 4. Compare **AvgLogicalReads** and **AvgActualSeconds**.
 
-The logical-reads column is the most reliable signal here — an index that is not used changes nothing, while one that is used changes the read count dramatically.
+The logical-reads column is the most reliable signal here - an index that is not used changes nothing, while one that is used changes the read count dramatically.
 
 ### "How many concurrent users can this handle?"
 
@@ -143,14 +143,14 @@ The logical-reads column is the most reliable signal here — an index that is n
 Run it with 1 thread, then with 10. If latency explodes with concurrency, look at:
 - blocking locks and lock escalation,
 - memory grants and `MAXDOP` (a `MAXDOP 1` plan behaves very differently under concurrency),
-- parameter sniffing — the plan chosen for the first value may be wrong for the rest,
+- parameter sniffing - the plan chosen for the first value may be wrong for the rest,
 - tempdb contention.
 
 This is exactly the kind of problem [parameter substitution](Parameter-Substitution) exposes, because varying the parameter values forces the plan to be re-evaluated.
 
 ### "Is my result set too big to transfer?"
 
-Run once with **Force Client Retrieval of Data** off and once with it on. A large gap between **Client Seconds** and **Actual Seconds** in the "on" case means the network transfer dominates — and that is a very common finding in production.
+Run once with **Force Client Retrieval of Data** off and once with it on. A large gap between **Client Seconds** and **Actual Seconds** in the "on" case means the network transfer dominates - and that is a very common finding in production.
 
 ---
 
@@ -168,9 +168,9 @@ Run once with **Force Client Retrieval of Data** off and once with it on. A larg
 ## Workflow shortcuts
 
 - **Save Settings / Load Settings** for repeatable configurations.
-- **Copy the query into the editor, not a file** — the editor is the only place the app reads the query from.
+- **Copy the query into the editor, not a file**: the editor is the only place the app reads the query from.
 - **Use the console output** for errors the UI swallows.
-- **Cancel early** if a run is obviously misconfigured — the partial result still exports, and it saves time.
+- **Cancel early** if a run is obviously misconfigured - the partial result still exports, and it saves time.
 - **Export to Clipboard** for a quick paste into an issue or a chat with your team.
 - **Reopen the Database dialog and press Test Connection** whenever the server moves or the network changes.
 - **Keep the app open between runs.** The connection pool is primed on startup, so the first run of a session carries a little extra cost.
@@ -179,6 +179,6 @@ Run once with **Force Client Retrieval of Data** off and once with it on. A larg
 
 ## Next steps
 
-- [Troubleshooting](Troubleshooting) — when something does not work.
-- [Options](Options) — the full list of switches.
-- [Running a Benchmark](Running-A-Benchmark) — the full run workflow.
+- [Troubleshooting](Troubleshooting) - when something does not work.
+- [Options](Options) - the full list of switches.
+- [Running a Benchmark](Running-A-Benchmark) - the full run workflow.

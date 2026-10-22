@@ -12,12 +12,12 @@ SqlQueryStress ships as self-contained builds, so you do **not** need to install
 ## Windows
 
 1. Go to the [Releases page](https://github.com/TruePadawan/SqlQueryStress.Avalonia/releases) and download the `SqlQueryStress-<version>.zip` asset (`win-x64`).
-2. Extract the zip to a folder of your choice — for example `C:\Tools\SqlQueryStress`.
+2. Extract the zip to a folder of your choice - for example `C:\Tools\SqlQueryStress`.
 3. Double-click `SqlQueryStress.Desktop.exe`.
 
 > **SmartScreen / antivirus.** Because the project is open source and not code-signed, Windows may show a "Windows protected your PC" warning. Choose **More info → Run anyway**.
 
-There is no installer and nothing is written to the registry — the app is entirely portable. Delete the folder to uninstall.
+There is no installer and nothing is written to the registry - the app is entirely portable. Delete the folder to uninstall.
 
 ---
 
@@ -58,7 +58,7 @@ If your distribution has an older glibc than the build machine, run it from the 
 
 > **Important:** do not download the `.zip` from the Releases page in a browser. Because the app is not notarized with a paid Apple Developer ID, macOS Gatekeeper flags browser downloads with an *"App is damaged and can't be opened"* error. Use one of the two options below and the app will launch cleanly.
 
-### Option 1 — One-line terminal installer (recommended)
+### Option 1: One-line terminal installer (recommended)
 
 The script detects your Mac architecture (Apple Silicon, Intel, or MacBook Neo), downloads the right build, installs `SqlQueryStress.app` into `/Applications`, clears the Gatekeeper quarantine flag, and launches the app.
 
@@ -66,7 +66,7 @@ The script detects your Mac architecture (Apple Silicon, Intel, or MacBook Neo),
 curl -fsSL https://raw.githubusercontent.com/TruePadawan/SqlQueryStress.Avalonia/master/scripts/install_mac.sh | bash
 ```
 
-### Option 2 — Homebrew Cask
+### Option 2: Homebrew Cask
 
 ```bash
 # 1. Tap this repository
@@ -79,7 +79,7 @@ brew trust truepadawan/sqlquerystress.avalonia
 brew install --cask sqlquerystress
 ```
 
-The cask is kept up to date automatically by the release workflow — every tagged release rewrites `Casks/sqlquerystress.rb` with the new version and checksums.
+The cask is kept up to date automatically by the release workflow - every tagged release rewrites `Casks/sqlquerystress.rb` with the new version and checksums.
 
 ### Already downloaded the zip manually?
 
@@ -121,7 +121,7 @@ dotnet run --project SqlQueryStress.Desktop
 
 ### Run the tests
 
-The test suite uses **xUnit** and **FluentAssertions**. The unit tests exercise the load engine, workers, parameter server, and export formatting with mocks — they do **not** require a live SQL Server instance.
+The test suite uses **xUnit** and **FluentAssertions**. The unit tests exercise the load engine, workers, parameter server, and export formatting with mocks. They do **not** require a live SQL Server instance.
 
 ```bash
 dotnet test
@@ -146,7 +146,7 @@ dotnet publish ./SqlQueryStress.Desktop/SqlQueryStress.Desktop.csproj \
   -o ./out/osx-arm64 /p:PublishTrimmed=false
 ```
 
-For macOS, publish into `SqlQueryStress.app/Contents/MacOS` and rename the apphost to `SqlQueryStress` so it matches `CFBundleExecutable` in `Info.plist` — the repository's `scripts/deploy_mac.sh` does this for you.
+For macOS, publish into `SqlQueryStress.app/Contents/MacOS` and rename the apphost to `SqlQueryStress` so it matches `CFBundleExecutable` in `Info.plist` - the repository's `scripts/deploy_mac.sh` does this for you.
 
 ---
 
@@ -154,7 +154,7 @@ For macOS, publish into `SqlQueryStress.app/Contents/MacOS` and rename the appho
 
 1. Launch SqlQueryStress. The main window shows a syntax-highlighted SQL editor on the left and the control/telemetry panel on the right.
 2. Open **Help → About**. You should see the application icon, the version, and links to the repository and issue tracker.
-3. Click **Database** and press **Test Connection** against a local instance — see [Database Setup](Database-Setup).
+3. Click **Database** and press **Test Connection** against a local instance - see [Database Setup](Database-Setup).
 
 ![SqlQueryStress About dialog](images/sqlquerystress_about_window_linux.png)
 
@@ -162,9 +162,9 @@ For macOS, publish into `SqlQueryStress.app/Contents/MacOS` and rename the appho
 
 ## Next steps
 
-- [Quick Start](Quick-Start) — run your first benchmark.
-- [Database Setup](Database-Setup) — configure the connection, including Docker.
-- [Troubleshooting](Troubleshooting) — if the app won't launch.
+- [Quick Start](Quick-Start) - run your first benchmark.
+- [Database Setup](Database-Setup) - configure the connection, including Docker.
+- [Troubleshooting](Troubleshooting) - if the app won't launch.
 
 ---
 

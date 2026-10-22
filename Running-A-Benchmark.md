@@ -61,7 +61,7 @@ Three numbers in the right-hand panel control the shape of the run.
 
 Concurrent workers. Each thread has its own dedicated SQL connection and its own background thread, and they execute simultaneously.
 
-- `1` thread = serial execution. This is your **baseline** — run it first.
+- `1` thread = serial execution. This is your **baseline**: run it first.
 - Increasing threads increases server concurrency and, past a point, contention.
 - The connection pool is sized to exactly the thread count, so the pool is never the bottleneck.
 
@@ -78,16 +78,16 @@ Pick a total execution count that is large enough to be meaningful (a few hundre
 
 A pause inserted after each iteration on a worker.
 
-- `0` means the worker starts the next iteration immediately — maximum pressure.
+- `0` means the worker starts the next iteration immediately - maximum pressure.
 - A delay paces the load: `100` ms delay with `10` threads caps you at roughly 100 executions per second.
 
 > The delay is applied *after* the iteration completes, and is skipped before the final iteration of a worker.
 
 ### A practical starting recipe
 
-1. **1 thread, 100 iterations** — baseline, single-connection cost.
-2. **10 threads, 100 iterations** — 1000 executions under light concurrency.
-3. **50 threads, 100 iterations** — 5000 executions under heavy concurrency.
+1. **1 thread, 100 iterations**: baseline, single-connection cost.
+2. **10 threads, 100 iterations**: 1000 executions under light concurrency.
+3. **50 threads, 100 iterations**: 5000 executions under heavy concurrency.
 
 Compare the three. If throughput does not improve from step 2 to step 3, the server is saturated; if latency rises sharply, you have found the knee.
 
@@ -120,7 +120,7 @@ The telemetry panel on the right updates live:
 - The four average metrics update as data accumulates.
 - **Active Threads** shows how many workers are still running.
 
-The panel refreshes roughly ten times per second. Updates are throttled and batched on the UI thread so that a fast, highly concurrent benchmark cannot starve the interface — the final numbers are always flushed when the run ends.
+The panel refreshes roughly ten times per second. Updates are throttled and batched on the UI thread so that a fast, highly concurrent benchmark cannot starve the interface - the final numbers are always flushed when the run ends.
 
 > **You can keep working while a benchmark runs.** The editor stays usable, and opening child windows (such as **Database**) does not stall the run.
 
@@ -147,9 +147,9 @@ Compare the **CPU Seconds/Iteration** and **Actual Seconds/Iteration** values:
 
 | Observation | Usual meaning |
 | :-- | :-- |
-| CPU ≈ Actual | The query is CPU-bound — it is doing work, not waiting. |
+| CPU ≈ Actual | The query is CPU-bound - it is doing work, not waiting. |
 | CPU ≪ Actual | The query is waiting on I/O, locks, or the scheduler. |
-| Logical Reads high | The query is reading a lot of pages — look at index coverage. |
+| Logical Reads high | The query is reading a lot of pages - look at index coverage. |
 | Exceptions > 0 | Something failed; click the `...` button next to **Total Exceptions**. |
 
 Full explanations: [Results and Telemetry](Results-And-Telemetry).
@@ -164,13 +164,13 @@ A benchmark you cannot repeat is an anecdote.
 - **Fix the cache state.** Use the same **Clean Buffers** / **Free Cache** sequence for every run.
 - **Fix the thread count and iteration count.** Compare like with like.
 - **Run it more than once.** Three runs minimum. Look at the spread, not just the mean.
-- **Export every run.** Append them to one CSV and chart the trend — see [Exporting Results](Exporting-Results).
+- **Export every run.** Append them to one CSV and chart the trend - see [Exporting Results](Exporting-Results).
 - **Save your configuration.** **File → Save Settings** writes a JSON file with the connection details, query, iterations, threads, delay, parameter mappings, and every option. Load it back with **File → Load Settings** to reproduce a run exactly.
 
 ---
 
 ## Next steps
 
-- [Results and Telemetry](Results-And-Telemetry) — what every number means.
-- [Exporting Results](Exporting-Results) — save and compare runs.
-- [Tips and Tricks](Tips-And-Tricks) — recipes for common scenarios.
+- [Results and Telemetry](Results-And-Telemetry) - what every number means.
+- [Exporting Results](Exporting-Results) - save and compare runs.
+- [Tips and Tricks](Tips-And-Tricks) - recipes for common scenarios.

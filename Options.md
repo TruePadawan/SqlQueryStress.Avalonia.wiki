@@ -1,6 +1,6 @@
 # Options
 
-The **Options** dialog is reached from **File → Options** in the main menu. It is split into two groups — **Connection Options** and **Command Options** — and applies to every subsequent benchmark run.
+The **Options** dialog is reached from **File → Options** in the main menu. It is split into two groups, **Connection Options** and **Command Options**, and applies to every subsequent benchmark run.
 
 ![Options dialog](images/sqlquerystress_options_window_linux.png)
 
@@ -19,12 +19,12 @@ Press **OK** to apply, **Cancel** to discard.
 | | |
 | :-- | :-- |
 | **Default** | `15` |
-| **Range** | `0` – `3600` seconds |
+| **Range** | `0` to `3600` seconds |
 | **Type** | Number |
 
 How long the app waits for a connection to be established before giving up. This applies to the main workload connection, the parameter server connection, the database list lookup, and the **Test Connection** buttons.
 
-- `0` means no timeout — wait indefinitely.
+- `0` means no timeout - wait indefinitely.
 - Raise it if you are benchmarking over a slow or high-latency link.
 - Lower it if you want failures to surface quickly while iterating on connection settings.
 
@@ -37,7 +37,7 @@ How long the app waits for a connection to be established before giving up. This
 
 Controls the `Pooling` keyword on the connection string.
 
-With pooling **on**, connections are returned to a pool between iterations and reused — this is what production applications do, and it is the realistic setting.
+With pooling **on**, connections are returned to a pool between iterations and reused - this is what production applications do, and it is the realistic setting.
 
 With pooling **off**, every iteration opens and closes a brand new physical connection. That adds TCP and TLS handshake cost to every iteration and inflates the client-side timing, but it does let you measure cold-connection behaviour.
 
@@ -57,7 +57,7 @@ With pooling **off**, every iteration opens and closes a brand new physical conn
 
 How long a single query execution may run before SQL Server cancels it.
 
-- `0` disables the timeout — the query runs until it finishes, no matter how long.
+- `0` disables the timeout - the query runs until it finishes, no matter how long.
 - Set a value to protect yourself from a runaway query. A timed-out iteration is recorded as an **exception** and shows up in the telemetry panel's **Total Exceptions** counter.
 - This is separate from the connection timeout, which only covers opening the connection.
 
@@ -107,13 +107,13 @@ The gap between CPU time and elapsed time is often the most interesting signal i
 | **Default** | `Off` |
 | **Type** | Checkbox |
 
-By default SqlQueryStress executes your query with `ExecuteNonQuery`, which sends the command and reads only the acknowledgement — result rows are **not** transferred to your machine.
+By default SqlQueryStress executes your query with `ExecuteNonQuery`, which sends the command and reads only the acknowledgement - result rows are **not** transferred to your machine.
 
 With this option on, the app opens a reader and pulls every row and every column of every result set across the network, then discards them.
 
 Turn it on when you want to measure the **full client-observable cost** of the query, which is what your application actually pays. Leave it off when you want to measure pure server-side cost.
 
-> This is the option most often misunderstood. A `SELECT *` over a large table looks nearly free without it, and expensive with it. Both numbers are useful — they answer different questions.
+> This is the option most often misunderstood. A `SELECT *` over a large table looks nearly free without it, and expensive with it. Both numbers are useful - they answer different questions.
 
 ### Kill Queries on Cancel
 
@@ -146,12 +146,12 @@ The setting is stored with your session configuration and is written into saved 
 
 ## Changing options during a run
 
-The Options dialog is independent of a running benchmark. Changing the timeouts or the statistics flags affects the **next** run — the currently running workers keep the settings they started with.
+The Options dialog is independent of a running benchmark. Changing the timeouts or the statistics flags affects the **next** run - the currently running workers keep the settings they started with.
 
 ---
 
 ## Next steps
 
-- [Running a Benchmark](Running-A-Benchmark) — put the options to work.
-- [Results and Telemetry](Results-And-Telemetry) — what each metric means.
-- [Tips and Tricks](Tips-And-Tricks) — recommended option combinations.
+- [Running a Benchmark](Running-A-Benchmark) - put the options to work.
+- [Results and Telemetry](Results-And-Telemetry) - what each metric means.
+- [Tips and Tricks](Tips-And-Tricks) - recommended option combinations.
