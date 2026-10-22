@@ -4,7 +4,7 @@
 
 SqlQueryStress runs a single T-SQL query across many concurrent threads for a set number of iterations, while streaming live telemetry (elapsed time, iterations completed, CPU time, logical reads, and exceptions) back to you as the run progresses.
 
-It is an [Avalonia 12](https://avaloniaui.net) port of the original Windows-only SqlQueryStress by Adam Machanic, built on .NET 10, and it runs natively on **Windows, Linux, and macOS**.
+It is an [Avalonia 12](https://avaloniaui.net) port of the original Windows-only SqlQueryStress, built on .NET 10, and it runs natively on **Windows, Linux, and macOS**.
 
 ![SqlQueryStress main window](images/sqlquerystress_mainwindow_windows_darkmode.png)
 
